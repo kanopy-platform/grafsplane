@@ -22,6 +22,10 @@ spec:
           apiVersion: oss.grafana.crossplane.io/v1alpha1
           kind: Dashboard
           spec:
+            forProvider:
+              folderRef:
+                policy:
+                  resolve: Always
             providerConfigRef:
               name: provisioneddashboards
         name: dashboard
