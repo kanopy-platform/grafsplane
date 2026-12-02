@@ -31,5 +31,7 @@ spec:
     configJson: '{"title":"t"}'
     folderRef:
       name: team-a-folder
+      policy:
+        resolve: Always
   providerConfigRef:
     name: team-a
