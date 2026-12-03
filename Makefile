@@ -83,7 +83,7 @@ render: $(CROSSPLANE) podman-machine ## Render examples/resources through config
 	@mkdir -p $(RENDER_DIR)/inputs $(RENDER_DIR)/output
 	@set -e; \
 	pkg=$$(yq '.spec.package' $(EXAMPLES_DIR)/function.yaml); \
-	ver=$$(PKG=$$pkg yq '.spec.dependsOn[] | select(.function == strenv(PKG)) | .version' config/crossplane.yaml); \
+	ver=$$(PKG=$$pkg yq '.spec.dependsOn[] | select(.function == strenv(PKG)) | .version | sub("^[<>=~^ ]+"; "")' config/crossplane.yaml); \
 	if [ -z "$$ver" ]; then echo "no dependsOn version for $$pkg in config/crossplane.yaml"; exit 1; fi; \
 	VER=$$ver yq '.spec.package += ":" + strenv(VER)' $(EXAMPLES_DIR)/function.yaml > $(RENDER_DIR)/inputs/function.yaml
 	@set -e; for ex in $(EXAMPLES); do \
