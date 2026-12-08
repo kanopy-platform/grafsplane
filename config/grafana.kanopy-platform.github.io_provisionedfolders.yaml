@@ -40,6 +40,8 @@ spec:
                 type: string
               namespace:
                 type: string
+              orgId:
+                type: string
             required:
             - folderTitle
             - namespace

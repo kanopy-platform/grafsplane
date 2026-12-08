@@ -48,6 +48,8 @@ type ProvisionedDataSourceSpec struct {
 	// +kubebuilder:validation:Required
 	Namespace string `json:"namespace,omitempty"`
 
+	OrgID string `json:"orgId,omitempty"`
+
 	// +kubebuilder:validation:Required
 	URL string `json:"url,omitempty"`
 }

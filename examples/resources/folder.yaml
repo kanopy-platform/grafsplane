@@ -4,5 +4,6 @@ metadata:
   name: team-a-folder
 spec:
   namespace: team-a
+  orgId: "2"
   folderTitle: Team A
   deletionPolicy: Orphan

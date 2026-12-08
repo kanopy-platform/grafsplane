@@ -4,6 +4,7 @@ metadata:
   name: team-a-ds
 spec:
   namespace: team-a
+  orgId: "2"
   type: prometheus
   name: prom
   url: http://example.com

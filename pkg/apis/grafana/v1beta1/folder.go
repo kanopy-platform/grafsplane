@@ -31,6 +31,8 @@ type ProvisionedFolderSpec struct {
 	DeletionPolicy string `json:"deletionPolicy,omitempty"`
 	// +kubebuilder:validation:Required
 	Namespace string `json:"namespace,omitempty"`
+	// +kubebuilder:validation:Optional
+	OrgID string `json:"orgId,omitempty"`
 }
 
 // ProvisionedFolderList contains a list of ProvisionedFolder.

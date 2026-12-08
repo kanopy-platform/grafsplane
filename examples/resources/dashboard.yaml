@@ -4,5 +4,6 @@ metadata:
   name: test-dash
 spec:
   namespace: team-a
+  orgId: "2"
   config: '{"title":"t"}'
   folderRef: team-a-folder
