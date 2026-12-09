@@ -29,6 +29,7 @@ metadata:
 spec:
   forProvider:
     name: prom
+    orgId: "2"
     type: prometheus
     url: http://example.com
   providerConfigRef:

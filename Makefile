@@ -59,10 +59,13 @@ docker-run: docker ## Build and run the application in a local docker container
 	@docker run -p ${DEFAULT_APP_PORT}:${DEFAULT_APP_PORT} $(CMD_NAME):latest
 
 
-.PHONY: local
-local:
+.PHONY: local-push
+local-push: ## Build the package and push it to the local registry
 	${CONTAINER_RUNTIME} build --build-arg TAG=${PACKAGE_NAME} -t ${REGISTRY_NAME}/$(PACKAGE_NAME):latest .
 	${CONTAINER_RUNTIME} push ${REGISTRY_NAME}/$(PACKAGE_NAME):latest --tls-verify=${TLS_VERIFY}
+
+.PHONY: local
+local: local-push ## Build and push the package, then install it with the examples/k8s Configuration
 	kubectl apply --context=${CONTEXT} -n crossplane-system -f examples/k8s/
 
 $(CROSSPLANE):

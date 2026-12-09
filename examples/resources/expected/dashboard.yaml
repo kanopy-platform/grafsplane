@@ -33,5 +33,6 @@ spec:
       name: team-a-folder
       policy:
         resolve: Always
+    orgId: "2"
   providerConfigRef:
     name: team-a

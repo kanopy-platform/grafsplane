@@ -43,6 +43,9 @@ spec:
             fromFieldPath: Required
           toFieldPath: spec.providerConfigRef.name
           type: FromCompositeFieldPath
+        - fromFieldPath: spec.orgId
+          toFieldPath: spec.forProvider.orgId
+          type: FromCompositeFieldPath
     step: patch-and-transform
 ...
 ---
@@ -82,6 +85,9 @@ spec:
           policy:
             fromFieldPath: Required
           toFieldPath: spec.providerConfigRef.name
+          type: FromCompositeFieldPath
+        - fromFieldPath: spec.orgId
+          toFieldPath: spec.forProvider.orgId
           type: FromCompositeFieldPath
         - fromFieldPath: metadata.name
           toFieldPath: metadata.name
@@ -148,6 +154,9 @@ spec:
           policy:
             fromFieldPath: Required
           toFieldPath: spec.providerConfigRef.name
+          type: FromCompositeFieldPath
+        - fromFieldPath: spec.orgId
+          toFieldPath: spec.forProvider.orgId
           type: FromCompositeFieldPath
         - fromFieldPath: spec.url
           policy:

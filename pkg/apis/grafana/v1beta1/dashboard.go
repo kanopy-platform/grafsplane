@@ -31,6 +31,8 @@ type ProvisionedDashboardSpec struct {
 	Config string `json:"config,omitempty"`
 	// +kubebuilder:validation:Required
 	Namespace string `json:"namespace,omitempty"`
+
+	OrgID string `json:"orgId,omitempty"`
 }
 
 // ProvisionedDashboardList contains a list of ProvisionedDashboards.

@@ -30,6 +30,7 @@ metadata:
 spec:
   deletionPolicy: Orphan
   forProvider:
+    orgId: "2"
     title: Team A
   providerConfigRef:
     name: team-a
