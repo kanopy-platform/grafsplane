@@ -9,7 +9,7 @@ CONTEXT ?= kind-kind
 RUN ?= .*
 PKG ?= ./...
 
-CROSSPLANE_VERSION ?= v1.20.13
+CROSSPLANE_VERSION ?= v1.20.15
 OS := $(shell uname -s | tr '[:upper:]' '[:lower:]')
 BIN_DIR := $(CURDIR)/bin
 CROSSPLANE := $(BIN_DIR)/crossplane-$(CROSSPLANE_VERSION)
@@ -86,7 +86,7 @@ render: $(CROSSPLANE) podman-machine ## Render examples/resources through config
 	@mkdir -p $(RENDER_DIR)/inputs $(RENDER_DIR)/output
 	@set -e; \
 	pkg=$$(yq '.spec.package' $(EXAMPLES_DIR)/function.yaml); \
-	ver=$$(PKG=$$pkg yq '.spec.dependsOn[] | select(.function == strenv(PKG)) | .version | sub("^[<>=~^ ]+"; "")' config/crossplane.yaml); \
+	ver=$$(PKG=$$pkg yq '.spec.dependsOn[] | select(.kind == "Function" and .package == strenv(PKG)) | .version | sub("^[<>=~^ ]+"; "")' config/crossplane.yaml); \
 	if [ -z "$$ver" ]; then echo "no dependsOn version for $$pkg in config/crossplane.yaml"; exit 1; fi; \
 	VER=$$ver yq '.spec.package += ":" + strenv(VER)' $(EXAMPLES_DIR)/function.yaml > $(RENDER_DIR)/inputs/function.yaml
 	@set -e; for ex in $(EXAMPLES); do \
