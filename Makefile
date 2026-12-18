@@ -44,7 +44,7 @@ tidy:
 
 .PHONY: docker-test
 docker-test: ## Run tests using local development docker image
-	@docker run -v $(pwd):/go/src/app/ --workdir=/go/src/app golang:1.20  go test -cover --coverprofile=coverage ./...
+	@docker run -v $(CURDIR):/go/src/app/ --workdir=/go/src/app golang:1.26.10 go test -cover --coverprofile=coverage ./...
 
 .PHONY: docker-snyk
 docker-snyk: ## Run local snyk scan, SNYK_TOKEN environment variable must be set
