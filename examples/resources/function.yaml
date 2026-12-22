@@ -1,5 +1,5 @@
 # The package tag is filled in from config/crossplane.yaml dependsOn at render time.
-apiVersion: pkg.crossplane.io/v1beta1
+apiVersion: pkg.crossplane.io/v1
 kind: Function
 metadata:
   name: function-patch-and-transform # must match functionRef.name in config/composition.yaml

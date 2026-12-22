@@ -5,11 +5,15 @@ metadata:
   name: PACKAGE_NAME
 spec:
   crossplane:
-    version: ">=v1.14.0"
+    version: ">=v1.20.0"
   dependsOn:
-  - provider: xpkg.upbound.io/grafana/provider-grafana
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Provider
+    package: xpkg.upbound.io/grafana/provider-grafana
     version: ">=v0.17.0"
-  - function: xpkg.crossplane.io/crossplane-contrib/function-patch-and-transform
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Function
+    package: xpkg.crossplane.io/crossplane-contrib/function-patch-and-transform
     version: ">=v0.10.11"
   package: PACKAGE_NAME
   packagePullPolicy: IfNotPresent
